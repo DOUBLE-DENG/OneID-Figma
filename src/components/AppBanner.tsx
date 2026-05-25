@@ -89,12 +89,12 @@ export function AppBanner() {
                     className="flex items-center justify-center size-8 shrink-0 rounded-full border-2 border-white overflow-hidden"
                     style={{
                       zIndex: slide.avatars.length - i,
-                      backgroundColor: a.type === "app" ? "#F7F8FB" : a.color,
+                      backgroundColor: a.type === "app" ? undefined : a.color,
                     }}
                   >
                     {a.type === "app" ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={a.src} alt="" width={20} height={20} className="object-contain" />
+                      <img src={a.src} alt="" className="w-full h-full object-cover" />
                     ) : (
                       <span className="text-[11px] font-medium" style={{ color: "#222" }}>
                         {a.fallback}

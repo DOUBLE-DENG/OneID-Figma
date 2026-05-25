@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 type App = {
@@ -66,13 +66,10 @@ function AppCard({ app }: { app: App }) {
         <div className="flex-1 min-w-0 flex items-center justify-between gap-2">
           <h4 className="text-sm font-semibold truncate">{app.name}</h4>
           {app.ctaLabel && (
-            <Button
-              variant="link"
-              size="sm"
-              className="h-auto p-0 text-xs flex-shrink-0"
-            >
+            <a className="flex items-center gap-0.5 text-[12px] leading-[20px] text-muted-foreground hover:text-foreground cursor-pointer transition-colors group flex-shrink-0">
               {app.ctaLabel}
-            </Button>
+              <ChevronRight className="h-3.5 w-3.5 transition-colors transition-transform group-hover:translate-x-1" />
+            </a>
           )}
         </div>
       </div>
