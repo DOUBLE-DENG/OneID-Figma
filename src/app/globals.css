@@ -2,26 +2,157 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* === Apple Design Tokens === */
+
+    /* 表面色 */
+    --canvas: 0 0% 100%; /* #ffffff Pure White */
+    --parchment: 240 4% 95%; /* #f5f5f7 Parchment - 页面底色 */
+    --pearl: 240 13% 99%; /* #fafafc - 次级幽灵按钮 */
+    --tile-dark-1: 240 1% 15%; /* #272729 */
+    --tile-dark-2: 240 2% 17%; /* #2a2a2c */
+    --pure-black: 0 0% 0%; /* #000 全局导航 */
+
+    /* 文本色 */
+    --ink: 240 6% 12%; /* #1d1d1f - 标题/正文 */
+    --ink-muted-80: 0 0% 20%; /* #333 Pearl 上正文 */
+    --ink-muted-48: 0 0% 48%; /* #7a7a7a 禁用/法律 */
+    --body-muted: 0 0% 80%; /* #cccccc 深色 tile 次级 */
+
+    /* 品牌交互色 */
+    --action-blue: 211 100% 40%; /* #0066cc */
+    --focus-blue: 211 100% 45%; /* #0071e3 */
+    --sky-blue: 209 100% 58%; /* #2997ff 深色背景上 */
+
+    /* 分割线 */
+    --hairline: 0 0% 88%; /* #e0e0e0 */
+    --divider-soft: 0 0% 94%; /* #f0f0f0 */
+
+    /* === shadcn 兼容映射（保留接口，新值 Apple 化）=== */
+    --background: var(--canvas);
+    --foreground: var(--ink);
+    --card: var(--canvas);
+    --card-foreground: var(--ink);
+    --popover: var(--canvas);
+    --popover-foreground: var(--ink);
+
+    --primary: var(--action-blue);
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 4% 95%; /* parchment */
+    --secondary-foreground: var(--ink);
+
+    --muted: 240 4% 95%;
+    --muted-foreground: 220 8% 53%; /* #7B818F */
+
+    --accent: 240 4% 95%;
+    --accent-foreground: var(--ink);
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 88%; /* hairline */
+    --input: 0 0% 88%;
+    --ring: 211 100% 45%; /* focus-blue */
+
+    /* Apple 圆角阶梯 */
+    --radius-xs: 5px;
+    --radius-sm: 8px;
+    --radius-md: 11px;
+    --radius-lg: 18px;
+    --radius-pill: 9999px;
+    --radius: 18px; /* 默认卡片圆角 */
+  }
+
+  .dark {
+    --canvas: 240 1% 15%;
+    --background: var(--canvas);
+    --foreground: 0 0% 100%;
+    --card: 240 2% 17%;
+    --card-foreground: 0 0% 100%;
+    --primary: var(--sky-blue);
+    --muted: 240 2% 20%;
+    --muted-foreground: 0 0% 80%;
+    --border: 240 2% 25%;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Apple 字体堆栈：SF Pro 优先 → 系统字体 → 中文 PingFang fallback */
+    font-family:
+      "SF Pro Text", "SF Pro Display", system-ui, -apple-system,
+      BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Helvetica, Arial,
+      sans-serif;
+    /* 中文 UI 控制台：14px 默认。Apple 17px 是产品页文章式阅读节奏，控制台用不了 */
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.01em; /* 保留 Apple 紧凑感但更克制 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Apple 显示尺寸字间距 */
+  h1, h2, h3, .display {
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* 页面整体白底 */
+.page-bg {
+  background-color: #F7F8FB;
+}
+
+/* Beside hero-shimmer 同款：彩色光带横扫过文字
+   总周期 20s，前 3s 完成扫过，后 17s 保持静止（看起来像每 20s 闪一次） */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #1d1d1f 0%,
+    #1d1d1f 25%,
+    #498fff 38%,
+    #ff7a7a 50%,
+    #ffbc74 62%,
+    #1d1d1f 75%,
+    #1d1d1f 100%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer-sweep 20s linear infinite;
+}
+
+@keyframes shimmer-sweep {
+  /* 前 15% (3s)：彩虹从右扫到左 */
+  0% {
+    background-position: 100% center;
+  }
+  15% {
+    background-position: -100% center;
+  }
+  /* 后 85% (17s)：保持在左侧外，文字静态黑色 */
+  100% {
+    background-position: -100% center;
+  }
+}
+
+/* 全局按钮 active 微交互（Apple system-wide） */
+@layer components {
+  button,
+  [role="button"],
+  a {
+    transition: transform 0.12s ease;
+  }
+  button:active,
+  [role="button"]:active {
+    transform: scale(0.97);
   }
 }
